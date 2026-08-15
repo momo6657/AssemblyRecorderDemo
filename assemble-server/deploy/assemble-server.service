@@ -1,0 +1,18 @@
+[Unit]
+Description=Assembly Recorder Server
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/opt/assemble-server/app
+EnvironmentFile=/opt/assemble-server/app/.env
+ExecStart=/usr/bin/python3 /opt/assemble-server/app/server.py
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

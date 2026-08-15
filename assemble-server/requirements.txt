@@ -1,0 +1,3 @@
+# Assembly Recorder Server
+# Current version uses Python standard library only.
+# No third-party packages required.
