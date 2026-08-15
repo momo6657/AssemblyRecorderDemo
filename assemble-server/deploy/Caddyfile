@@ -1,0 +1,18 @@
+# Caddyfile — automatic HTTPS with Let's Encrypt
+# Usage:  sudo caddy run --config /etc/caddy/Caddyfile
+#
+# Replace api.yourdomain.com with your actual domain.
+# Make sure the domain's DNS A record points to this server's public IP.
+
+api.yourdomain.com {
+    reverse_proxy 127.0.0.1:5000
+
+    # Increase body size limit to match server-side limit
+    request_body {
+        max_size 100MB
+    }
+
+    log {
+        output file /var/log/caddy/assemble-access.log
+    }
+}
